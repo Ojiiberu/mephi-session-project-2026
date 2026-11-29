@@ -1,0 +1,160 @@
+    1  export HISTSIZE=10000 HISTFILESIZE=10000
+    2  ip a
+    3  ping 8.8.8.8
+    4  ping 8.8.8.8 > ~/ping.out
+    5  ping -c 4 8.8.8.8 > ~/ping.out
+    6  cat ping.out
+    7  cat ~/ping.out
+    8  ls
+    9  ls /
+   10  cd ho,e
+   11  cd home
+   12  cd /home
+   13  ls
+   14  cd ./
+   15  cd root
+   16  cd /root
+   17  ls
+   18  dnf -y update
+   19  dnf -y install nginx libcap-ng-utils
+   20  dnf -y install policycoreutils-python-utiuls acl dnf-plugins-core git
+   21  dnf -y install policycoreutils-python-utils acl dnf-plugins-core git
+   22  rpm -q tcpdump && dnf -y remove tcpdump
+   23  dnf download --destdir=/tmp tcpdump 
+   24  ls -l /tmp/tcpdump*.rpm
+   25  rpm -ivh /tmp/tcpdump-*.rpm
+   26  rpm -q tcpdump
+   27  dnf history > ~/dnf.out
+   28  lsblk
+   29  parted -s /dev/sdb mklabel gpt mkpart primary ext4 0% 100%
+   30  lsblk /dev/sdb
+   31  mkfs.ext4 _L MEPHI_WEB /dev/sdb1
+   32  mkfs.ext4 -L MEPHI_WEB /dev/sdb1
+   33  blkid /dev/sdb1
+   34  rm -f /tmp/tcpdump*.rpm
+   35  dnf download --destdir=/tmp --arch=x86_64 tcpdump
+   36  ls -l /tmp/tcpdump-*x86_64.rpm
+   37  rpm -q tcpdump
+   38  rpm -ivh /tmp/tcpdump-*x86_64.rpm
+   39  rpm -q tcpdump
+   40  wich tcpdump
+   41  which tcpdump
+   42  dnf history > ~/dnf.out
+   43  mkdir /mephi-web
+   44  echo 'LABEL=MEPHI-WEB /mephi-web ext4 defaults 0 2' >> /etc/fstab
+   45  systemctl daemon-reload
+   46  mount /mephi-web
+   47  blkid /dev/sdb1
+   48  sed -i 's/LABEL=MEPHI-WEB/LABEL=MEPHI_WEB/' /etc/fstab
+   49  cat /etc/fstab
+   50  systemctl daemon reload
+   51  systemctl daemon-reload
+   52  mount /mephi-web
+   53  findmount /mephi-web
+   54  findmnt /mephi-web
+   55  umount /mephi-web && mount -a
+   56  findmnt /mephi-web
+   57  cat /etc/fstab
+   58  sed -i 's/^PASS_MAX_DAYS.*/PASS_MAX_DAYS 90/' /etc/login.defs
+   59  grep ^PASS_MAX_DAYS /etc/login.defs
+   60  sed -i 's/^#\? *minlen.*/minlen = 12/' /etc/security/pwquality.conf
+   61  grep -q '^minlen' /etc/security/pwquality.conf || echo 'minlen = 12' >> /etc/security/pwquality.conf
+   62  grep -q '^enforce_for_root' /etc/security/pwquality.conf || echo 'enforce_for_root' >> /etc/security/pwquality.conf
+   63  grep -E '^(minlen|enforce_for_root)' /etc/security/pwquality.conf
+   64  groupadd -g 4444 curators
+   65  groupadd mephi-team
+   66  useradd -u 5501 -g mephi-team user1
+   67  useradd -u 5502 -g mephi-team user2
+   68  useradd -u 5503 -g mephi-team user3
+   69  useradd -G curators curator1
+   70  useradd -G curators curator2
+   71  for u in user1 user2 user3 curator1 curator2; do passwd $u; done
+   72  for u in user1 user2 user3 curator1 curator2; do passwd $u; done
+   73  for u in user1 user2 user3 curator1 curator2; do passwd $u; done
+   74  for u in user1 user2 user3 curator1 curator2; do passwd $u; done
+   75  for u in user1 user2 user3 curator1 curator2; do chage -M 90 $u; done
+   76  chage -l user1
+   77  mkdir -p /data/mephi-2026
+   78  chown root:mephi-team /data/mephi-2026
+   79  chmod 2770 /data/mephi-2026
+   80  setfacl -m g:curators:rX /data/mephi-2026
+   81  setfacl -d -m g:curators:rX /data/mephi-2026
+   82  setfacl -d -m g:mephi-team:rwX /data/mephi-2026
+   83  setfacl -d -m m::rwx /data/mephi-2026
+   84  setfacl -d -m o::--- /data/mephi-2026
+   85  getfacl /data/mephi-2026
+   86  sudo -u user1 touch /data/mephi-2026/f1
+   87  sudo -u user2 sh -c 'echo test >> /data/mephi-2026/f1'
+   88  sudo -u curator1 cat /data/mephi-2026/f1
+   89  sudo -u curator1 sh -c 'echo x >> /data/mephi-2026/f1'
+   90  sudo -u nobody cat /data/mephi-2026/f1
+   91  rm /data/mephi-2026/f1
+   92  stat /data/mephi-2026 > ~/stat.out
+   93  ls -l /usr/sbin/tcpdump
+   94  chmod u-s /usr/sbin/tcpdump
+   95  chmod 755 /usr/sbin/tcpdump
+   96  setcap cap_net_raw,cap_net_admin=eip /usr/sbin/tcpdump
+   97  getcap /usr/sbin/tcpdump
+   98  sudo -u user1 tcpdump -c 3 -i any
+   99  getcap /usr/sbin/tcpdump > ~/getcap.out
+  100  cat ~/getcap.out
+  101  getenforce
+  102  setenforce 1
+  103  sed -i 's/^SELINUX=.*/SELINUX=enforcing/' /etc/selinux/config
+  104  grep ^SELINUX= /etc/selinux/config
+  105  findmnt /mephi-web
+  106  semanage fcontext -a -t httpd_sys_content_t "/mephi-web(/.*)?"
+  107  restorecon -Rv /mephi-web
+  108  ls -dZ /mephi-web
+  109  getenforce > ~/getenforce.ou
+  110  cat ~/getenforce.out
+  111  grep -n "root" /etc/nginx/nginx.conf
+  112  sed -i 's|^\(\s*\)root\s\+/usr/share/nginx/html;|\1root /mephi-web;|' /etc/nginx/nginx.conf
+  113  grep -n "root" /etc/nginx/nginx.conf
+  114  nginx -t
+  115  rm -f ~/getenforce.ou
+  116  getenforce > ~/getenforce.out
+  117  cat ~/getenforce.out
+  118  echo "Hello from Student: М265199"  /mephi-web/index.html
+  119  chmod 644 /mephi-web/index.html
+  120  echo "Hello from Student: М265199"  /mephi-web/index.html
+  121  chmod 644 /mephi-web/index.html
+  122  echo "Hello from Student: М265199" > /mephi-web/index.html
+  123  chmod 644 /mephi-web/index.html
+  124  restorecon -Rv /mephi-web
+  125  cat /mephi-web/index.html
+  126  systemctl enable --now nginx
+  127  systemctl is-enabled nginx
+  128  systemctl is-active nginx
+  129  journalctl -u nginx -b > ~/journalctl.ou
+  130  cat ~/journalctl.out
+  131  cat journalctl.out
+  132  ls
+  133  journalctl -u nginx -b > ~/journalctl.out
+  134  cat journalctl.out
+  135  echo '-:(curators):LOCAL' >> /etc/security/access.conf
+  136  sed -i '0,/^account/s//account    required     pam_access.so\naccount/' /etc/pam.d/login
+  137  cat /etc/pam.d/login
+  138  usermod -s /sbin/nologin curator1
+  139  usermod -s /sbin/nologin curator2
+  140  grep curator /etc/passwd
+  141  echo "Hello from Student: М265199" > /mephi-web/index.html
+  142  chmod 644 /mephi-web/index.html
+  143  restorecon -Rv /mephi-web
+  144  systemctl restart nginx
+  145  curl http://localhost/
+  146  ping -c 4 8.8.8.8 > ~/ping.out
+  147  ls
+  148  cat ping.out
+  149  stat /data/mephi-2026 > /stat.out
+  150  stat /data/mephi-2026 > stat.out
+  151  ls
+  152  getcap /usr/sbin/tcpdump > /getcap.ou
+  153  dnf history > dnf.out
+  154  journalctl -u nginx -b > /journalctl.out
+  155  journalctl -u nginx -b > journalctl.out
+  156  getenforce > getenforce.out
+  157  stat /mephi-web >> stat.out
+  158  curl http://localhost/ > curl.out
+  159  history -a
+  160  history > history.out
